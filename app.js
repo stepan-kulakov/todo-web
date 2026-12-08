@@ -11,6 +11,7 @@ const list = document.getElementById("task-list");
 const emptyMessage = document.getElementById("empty");
 const counter = document.getElementById("counter");
 const clearDoneButton = document.getElementById("clear-done");
+const markAllButton = document.getElementById("mark-all");
 
 let tasks = loadTasks();
 let currentFilter = "all";
@@ -71,6 +72,12 @@ function deleteTask(id) {
 
 function clearCompleted() {
   tasks = tasks.filter((item) => !item.done);
+}
+
+function markAllDone() {
+  for (const task of tasks) {
+    task.done = true;
+  }
 }
 
 function visibleTasks() {
@@ -163,6 +170,11 @@ filters.addEventListener("click", (event) => {
 
 clearDoneButton.addEventListener("click", () => {
   clearCompleted();
+  update();
+});
+
+markAllButton.addEventListener("click", () => {
+  markAllDone();
   update();
 });
 
